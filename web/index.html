@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Serverless RAG Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 Serverless RAG Demo</h1>
+            <p class="subtitle">Upload documents and ask intelligent questions powered by AWS Bedrock</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2>📄 Upload Document</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.md" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">Click to upload or drag & drop</p>
+                        <p class="upload-hint">Supports PDF, TXT, and Markdown files</p>
+                    </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Uploading...</p>
+                </div>
+            </section>
+
+            <!-- Documents List -->
+            <section class="documents-section">
+                <h2>📚 Uploaded Documents</h2>
+                <div class="documents-list" id="documentsList">
+                    <div class="empty-state">
+                        <p>No documents uploaded yet. Upload your first document to get started!</p>
+                    </div>
+                </div>
+                <button class="refresh-btn" id="refreshBtn" onclick="loadDocuments()">🔄 Refresh</button>
+            </section>
+
+            <!-- Query Section -->
+            <section class="query-section">
+                <h2>💬 Ask Questions</h2>
+                <div class="query-form">
+                    <div class="query-input-group">
+                        <textarea 
+                            id="queryInput" 
+                            placeholder="Ask a question about your uploaded documents..."
+                            rows="3"
+                        ></textarea>
+                        <button id="queryBtn" onclick="submitQuery()">
+                            <span class="btn-text">Ask Question</span>
+                            <span class="btn-loading" style="display: none;">🤔 Thinking...</span>
+                        </button>
+                    </div>
+                    
+                    <div class="query-options">
+                        <label>
+                            Max Results:
+                            <select id="maxResults">
+                                <option value="3">3</option>
+                                <option value="5" selected>5</option>
+                                <option value="10">10</option>
+                            </select>
+                        </label>
+                        <label>
+                            Similarity Threshold:
+                            <select id="threshold">
+                                <option value="0.5">0.5 (Loose)</option>
+                                <option value="0.7" selected>0.7 (Balanced)</option>
+                                <option value="0.8">0.8 (Strict)</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Query Results -->
+                <div class="query-results" id="queryResults" style="display: none;">
+                    <div class="response-section">
+                        <h3>🎯 Answer</h3>
+                        <div class="response-content" id="responseContent"></div>
+                        <div class="response-meta" id="responseMeta"></div>
+                    </div>
+                    
+                    <div class="sources-section">
+                        <h3>📖 Sources</h3>
+                        <div class="sources-list" id="sourcesList"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>Built with ❤️ using AWS CDK, Lambda, Bedrock, and S3</p>
+            <p>Powered by Amazon Titan Embeddings and Claude 3 Haiku</p>
+        </footer>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div class="modal" id="configModal" style="display: none;">
+        <div class="modal-content">
+            <h3>⚙️ Configuration</h3>
+            <div class="config-form">
+                <label>
+                    API Endpoint:
+                    <input type="url" id="apiEndpoint" placeholder="https://your-api-gateway-url.com/">
+                </label>
+                <div class="modal-actions">
+                    <button onclick="saveConfig()">Save</button>
+                    <button onclick="closeConfigModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Button -->
+    <button class="settings-btn" onclick="openConfigModal()">⚙️</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
